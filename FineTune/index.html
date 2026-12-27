@@ -1,0 +1,12 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فاین‌تیون</title><link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><style>:root{--a:#c2401c}</style><script src="../assets/app.js"></script></head><body><header><h1>فاین‌تیون</h1><p>ادامه دادن آموزش یک مدل باز با نمونه‌های خودت.</p></header><section class=""><h2>کِی؟</h2><div class="wrap"><table><tr><th>مدل منظورت را نمی‌فهمد</th><td>پرامپت و مثال</td></tr><tr><th>اطلاعات ندارد</th><td>RAG</td></tr><tr><th>لحن و قالب ثابت نیست</th><td>فاین‌تیون</td></tr></table></div></section><section class=""><h2>روش‌ها</h2><div class="wrap"><table><tr><th>LoRA</th><td>دو ماتریس کوچک آموزش می‌بینند، وزن اصلی ثابت است</td></tr><tr><th>QLoRA</th><td>همان، روی مدل ۴ بیتی با حافظه‌ی کمتر</td></tr><tr><th>DPO</th><td>یادگیری از جفت جواب خوب و بد</td></tr><tr><th>GRPO</th><td>یادگیری تقویتی با تابع پاداش</td></tr></table></div></section><section class="dark"><h2>کد شروع</h2><pre>from unsloth import FastLanguageModel
+from trl import SFTTrainer, SFTConfig
+from datasets import load_dataset
+
+model, tok = FastLanguageModel.from_pretrained(
+    "unsloth/Qwen3-4B", max_seq_length=2048, load_in_4bit=True)
+model = FastLanguageModel.get_peft_model(model, r=16, lora_alpha=16)
+data = load_dataset("json", data_files="train.jsonl")["train"]
+SFTTrainer(model=model, processing_class=tok, train_dataset=data,
+    args=SFTConfig(output_dir="out", num_train_epochs=3,
+        per_device_train_batch_size=2)).train()
+model.save_pretrained("my-lora")</pre><p>قبلش <a href="data.html">داده و آزمون</a> را آماده کن.</p></section></body></html>
