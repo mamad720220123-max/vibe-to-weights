@@ -28,9 +28,12 @@ html{scroll-behavior:smooth}.map a{color:#15173d}
 html[data-theme=dark]{--bg:#0f1127;color-scheme:dark}[data-theme=dark] body{color:#e5e7f6}[data-theme=dark] .cut{background:#1d2046}[data-theme=dark] .dark{background:#181a3a;color:#e5e7f6}[data-theme=dark] header{filter:brightness(.8)}[data-theme=dark] .map a:nth-child(3){background:#b9bdf5}
 @media(max-width:900px){body{padding-right:0}aside{translate:100% 0;transition:translate .3s}aside.open{translate:0}#mn{display:block;position:fixed;bottom:14px;left:14px;width:auto;z-index:6;background:var(--l);color:#15173d}}
 /*art*/
-header{min-height:340px}header.art{background:linear-gradient(to left,var(--a) 40%,transparent 72%),var(--img) left center/cover var(--a)}
-.hi{position:absolute;left:5%;bottom:-55px;width:230px;z-index:2;overflow:visible}
+.px,.hi{display:none!important}
+header.has{min-height:440px}header.has h1,header.has p{max-width:52%}
+.art{position:absolute;left:4%;bottom:-48px;width:min(40%,430px);aspect-ratio:1;object-fit:cover;object-position:left;border-radius:90px 8px 90px 8px;border:5px solid var(--l);z-index:2;animation:reveal .9s ease-out both}
+@keyframes reveal{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+header.has+section{padding-top:100px}
 .map a img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:left;border-radius:4px 46px 4px 4px;margin-bottom:12px}
-.map a:nth-child(4){grid-column:4/13;background:#b9bdf5;color:#15173d;border-radius:6px 6px 70px}.map a:nth-child(5){grid-column:1/8;background:#caf24b;border-radius:60px 6px 6px}.map a:nth-child(6){grid-column:6/13;background:#ff6a3d;border-radius:6px 60px}
-@media(max-width:1200px){.hi{position:static;display:block;width:190px;margin:20px auto -50px 0}header.art{background:linear-gradient(to bottom,var(--a) 55%,transparent),var(--img) left bottom/cover var(--a)}}
+.map a:nth-child(4){grid-column:4/13;background:#b9bdf5;border-radius:6px 6px 70px}.map a:nth-child(5){grid-column:1/8;border-radius:60px 6px 6px}.map a:nth-child(6){grid-column:6/13;background:#ff6a3d;border-radius:6px 60px}
+@media(max-width:900px){header.has h1,header.has p{max-width:none}.art{position:static;display:block;width:100%;aspect-ratio:4/3;margin:24px 0 -110px}}
 @media(max-width:650px){.map a:nth-child(n){grid-column:1/-1}}
