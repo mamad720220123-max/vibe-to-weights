@@ -1,0 +1,22 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اسکیل‌ها</title><link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><style>:root{--a:#7a2ea8}</style></head><body><nav><a href="../index.html">خانه</a><a href="../Skills/index.html" class=on>اسکیل‌ها</a><a href="../MCP/index.html">MCP</a><a href="../Tokens/index.html">توکن و حافظه</a></nav><header><h1>اسکیل‌ها</h1><p>پوشه‌ای با یک فایل SKILL.md که به عامل یاد می‌دهد یک کار را به روش تو انجام دهد.</p><svg class="px" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#caf24b" d="M3 0h2v2h3v2H6v4H5V6H3v2H2V4H0V2h3z"/></svg></header>
+<section><h2>چرا مهم است؟</h2><p>اسکیل از یک استاندارد باز (Agent Skills) پیروی می‌کند و در چند ابزار کار می‌کند. عامل اول فقط نام و توضیح آن را می‌بیند و متن کامل را وقت نیاز می‌خواند. به این «افشای تدریجی» می‌گویند؛ پس مرجع طولانی تا استفاده نشود هزینه‌ی چندانی ندارد.</p>
+<pre>.claude/skills/api-endpoint/     # این پروژه
+~/.claude/skills/...             # همه‌ی پروژه‌ها
+api-endpoint/
+├── SKILL.md       # الزامی
+├── references/    # مستندات، وقت نیاز
+├── scripts/       # کدهای اجرایی
+└── assets/        # قالب‌ها</pre></section>
+<section class="dark"><h2>اولین اسکیل تو</h2><pre>---
+name: api-endpoint
+description: Use when adding or changing a REST endpoint in this project.
+---
+1. Read references/conventions.md
+2. Add input validation and a test
+3. Run: npm test
+4. Report changed files and test output</pre>
+<p>با <bdi>/api-endpoint</bdi> صدایش بزن، یا بگذار عامل از روی توضیح خودش انتخابش کند.</p></section>
+<section><h2>اسکیل خوب</h2><div class="cut"><p><b>توضیح دقیق:</b> بگو «کِی» استفاده شود؛ توضیح مبهم یعنی اسکیل بی‌استفاده.<br><b>کوتاه:</b> جزئیات را به references ببر.<br><b>قابل سنجش:</b> آخرش دستور بررسی داشته باشد.<br><b>تکرارپذیر:</b> کار مکانیکی را اسکریپت کن تا مدل هر بار از نو ننویسدش.</p></div><br>
+<h3>کِی اسکیل، کِی CLAUDE.md؟</h3><p>واقعیت همیشگی («از pnpm استفاده کن») در CLAUDE.md؛ روال چندمرحله‌ای («چطور منتشر کنیم») در اسکیل.</p>
+<details><summary>اسکیل‌های آماده</summary><p>Claude Code چند مورد داخلی دارد، مثل ‎/code-review‎ و ‎/debug‎ و ‎/doctor‎.</p></details>
+<details><summary>هشدار امنیتی</summary><p>اسکیل غریبه می‌تواند اسکریپت اجرا کند. قبل از نصب، همه‌ی فایل‌هایش را بخوان.</p></details></section><a class="next" href="../MCP/index.html">صفحه‌ی بعد: MCP</a></body></html>
