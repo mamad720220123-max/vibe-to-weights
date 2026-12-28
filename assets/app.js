@@ -36,6 +36,7 @@ addEventListener('keydown',e=>{if(e.key=='Escape')open(false);if(e.key=='/'&&doc
 const hd=document.querySelector('header');let art;
 if(hd){if(!i)H.classList.add('home');const t=hd.querySelector('h1');t.innerHTML=t.textContent.trim().split(' ').map((w,k)=>`<span style="--i:${k}">${w}</span>`).join(' ');
 hd.insertAdjacentHTML('afterbegin',land());if(i)hd.append(el('div','tab',P[i][0]));art=hd.querySelector('.art');
+const nx=P[i+1]||P[0];hd.querySelector('p').after(el('div','hb',`<a href="#s0">بزن بریم</a><a href="${R+nx[1]}">${nx[2]}</a>`));
 if(!calm){const sky=hd.querySelector('.land');hd.onpointermove=e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;sky.style.setProperty('--mx',x*24+'px');sky.style.setProperty('--my',y*24+'px');if(art){art.style.setProperty('--ry',x*10+'deg');art.style.setProperty('--rx',-y*8+'deg')}}}}
 
 all('pre').forEach(p=>{const raw=p.textContent,lang=/^(from|import) /m.test(raw)?'python':/^---$/m.test(raw)?'markdown':/^(claude |\/)/m.test(raw)?'terminal':'code';
@@ -47,4 +48,5 @@ const scroll=()=>{const m=H.scrollHeight-innerHeight,p=m>0?Math.min(1,scrollY/m)
 if(art&&!calm)art.style.setProperty('--py',Math.min(scrollY,500)*-.07+'px');
 flows.forEach(f=>{const r=f.getBoundingClientRect(),line=innerHeight*.65;f.style.setProperty('--f',Math.max(0,Math.min(1,(line-r.top)/r.height)));f.querySelectorAll('h3').forEach(x=>x.classList.toggle('on',x.getBoundingClientRect().top<line))})};
 addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scroll);scroll();
+const bs=el('script');bs.src=R+'assets/bat.js?v=1';document.body.append(bs);
 })})();
